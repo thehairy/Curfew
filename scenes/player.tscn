@@ -1,0 +1,692 @@
+[gd_scene format=3 uid="uid://wr2n42q2y7uh"]
+
+[ext_resource type="Script" uid="uid://caqpwcn2l43nw" path="res://scripts/player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://va84cbw2bmy1" path="res://characters/Adventurer.gltf" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://bsc548tyh4jp5" path="res://scripts/id_card.gd" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://cts22wskedj08" path="res://textures/person-icon.png" id="3_dqkch"]
+[ext_resource type="FontFile" uid="uid://br8b6074h02ew" path="res://fonts/bBebaskan.ttf" id="4_hqtel"]
+[ext_resource type="Script" uid="uid://cbkyle700u7hx" path="res://scripts/weapon_wheel.gd" id="6_tuyoq"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tuyoq"]
+animation = &"Idle_Gun_Pointing"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fjrip"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_smehm"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ur7pv"]
+animation = &"Run_Back"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_y4r1p"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_tuyoq")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_fjrip")
+blend_point_1/pos = 1.0
+blend_point_2/node = SubResource("AnimationNodeAnimation_smehm")
+blend_point_2/pos = 0.5
+blend_point_3/node = SubResource("AnimationNodeAnimation_ur7pv")
+blend_point_3/pos = -1.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d2wvv"]
+animation = &"Idle_Neutral"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3v2ag"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jej6c"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f1ej7"]
+animation = &"Run_Back"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_oprun"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_d2wvv")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_3v2ag")
+blend_point_1/pos = 1.0
+blend_point_2/node = SubResource("AnimationNodeAnimation_jej6c")
+blend_point_2/pos = 0.5
+blend_point_3/node = SubResource("AnimationNodeAnimation_f1ej7")
+blend_point_3/pos = -1.0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qfm1y"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tuyoq"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fjrip"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_4r5pv"]
+states/Armed/node = SubResource("AnimationNodeBlendSpace1D_y4r1p")
+states/Armed/position = Vector2(559.02344, 155.95703)
+states/Unarmed/node = SubResource("AnimationNodeBlendSpace1D_oprun")
+states/Unarmed/position = Vector2(559.02344, 78.52734)
+transitions = ["Start", "Unarmed", SubResource("AnimationNodeStateMachineTransition_qfm1y"), "Unarmed", "Armed", SubResource("AnimationNodeStateMachineTransition_tuyoq"), "Armed", "Unarmed", SubResource("AnimationNodeStateMachineTransition_fjrip")]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gv5m4"]
+radius = 0.435
+height = 2.727
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_onrkg"]
+radius = 0.2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qlg0r"]
+bg_color = Color(0, 0.03137255, 0.11764706, 0.78431374)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="Theme" id="Theme_qlg0r"]
+
+[sub_resource type="FontVariation" id="FontVariation_tuyoq"]
+base_font = ExtResource("4_hqtel")
+
+[sub_resource type="LabelSettings" id="LabelSettings_fjrip"]
+font_size = 35
+
+[sub_resource type="Theme" id="Theme_smehm"]
+
+[sub_resource type="FontVariation" id="FontVariation_ur7pv"]
+base_font = ExtResource("4_hqtel")
+
+[sub_resource type="LabelSettings" id="LabelSettings_y4r1p"]
+font_size = 30
+
+[sub_resource type="Theme" id="Theme_d2wvv"]
+
+[sub_resource type="FontVariation" id="FontVariation_3v2ag"]
+base_font = ExtResource("4_hqtel")
+
+[sub_resource type="LabelSettings" id="LabelSettings_jej6c"]
+font_size = 35
+
+[sub_resource type="Theme" id="Theme_f1ej7"]
+
+[sub_resource type="FontVariation" id="FontVariation_oprun"]
+base_font = ExtResource("4_hqtel")
+
+[sub_resource type="LabelSettings" id="LabelSettings_a8ls1"]
+font_size = 30
+
+[sub_resource type="Theme" id="Theme_tuyoq"]
+
+[sub_resource type="FontVariation" id="FontVariation_fjrip"]
+base_font = ExtResource("4_hqtel")
+
+[sub_resource type="LabelSettings" id="LabelSettings_qlg0r"]
+font_size = 27
+
+[sub_resource type="Theme" id="Theme_fjrip"]
+
+[sub_resource type="FontVariation" id="FontVariation_smehm"]
+base_font = ExtResource("4_hqtel")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ur7pv"]
+font_size = 33
+
+[sub_resource type="Theme" id="Theme_ur7pv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_d2wvv"]
+font_size = 52
+
+[sub_resource type="Theme" id="Theme_sweqy"]
+default_font = ExtResource("4_hqtel")
+default_font_size = 200
+
+[sub_resource type="Theme" id="Theme_2hs0m"]
+default_font_size = 100
+
+[sub_resource type="FontVariation" id="FontVariation_hqtel"]
+base_font = ExtResource("4_hqtel")
+spacing_top = -6
+spacing_bottom = -25
+
+[sub_resource type="Theme" id="Theme_1jxqw"]
+default_font_size = 100
+
+[sub_resource type="FontVariation" id="FontVariation_sweqy"]
+base_font = ExtResource("4_hqtel")
+spacing_top = -6
+spacing_bottom = -20
+
+[node name="Player" type="CharacterBody3D" unique_id=248838160 groups=["police"]]
+process_mode = 3
+script = ExtResource("1_4flbx")
+
+[node name="Adventurer" parent="." unique_id=561123733 instance=ExtResource("2_i3pqv")]
+transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, 0, 0, 0.08406791)
+
+[node name="Skeleton3D" parent="Adventurer/CharacterArmature" parent_id_path=PackedInt32Array(561123733, 783524516) index="0" unique_id=941883819]
+bones/1/position = Vector3(0.0005855027, 0.85677075, -0.046484932)
+bones/1/rotation = Quaternion(0.0104683, 0.00013253096, 0.00013229137, 0.9999453)
+bones/3/rotation = Quaternion(0.047781553, 4.3752527e-07, 2.9370975e-08, 0.9988578)
+bones/4/rotation = Quaternion(0.027516786, -8.160713e-07, 4.6566124e-09, 0.9996214)
+bones/5/rotation = Quaternion(0.00363649, 1.4420327e-10, -2.061114e-09, 0.9999934)
+bones/6/rotation = Quaternion(-0.009471051, 6.7775585e-07, -8.768631e-10, 0.99995524)
+bones/7/rotation = Quaternion(-0.044017136, -0.00027299192, 0.00012564001, 0.9990308)
+bones/8/position = Vector3(0.10494589, 0.018339796, 0.022780055)
+bones/8/rotation = Quaternion(0.4637167, 0.8229375, 0.082864545, -0.31760693)
+bones/9/rotation = Quaternion(0.5566152, -0.23358272, -0.54940003, -0.5777355)
+bones/10/rotation = Quaternion(-0.21956454, 0.23825234, -0.14256139, 0.9352558)
+bones/11/rotation = Quaternion(0.01123973, 0.01774446, 0.010479184, 0.99972445)
+bones/13/rotation = Quaternion(-0.040890887, -0.032145634, 0.0670435, 0.9963934)
+bones/14/rotation = Quaternion(-0.07907354, 0.011655671, 0.025053123, 0.99648577)
+bones/15/rotation = Quaternion(-0.029872296, 0.009780764, 0.004962074, 0.99949354)
+bones/17/rotation = Quaternion(-0.0899747, 0.025432602, -0.006153065, 0.99560034)
+bones/18/rotation = Quaternion(-0.120410115, 0.006238883, -0.018847285, 0.9925257)
+bones/19/rotation = Quaternion(-0.019045562, 0.009171962, -0.011120973, 0.9997148)
+bones/21/rotation = Quaternion(-0.081932895, 0.16051696, -0.036554273, 0.9829472)
+bones/22/rotation = Quaternion(-0.11816423, 0.040226355, -0.041462954, 0.9913122)
+bones/23/rotation = Quaternion(-0.07517974, 0.030085117, -0.007480247, 0.996688)
+bones/25/rotation = Quaternion(-0.12658869, 0.17958413, -0.16197224, 0.96202385)
+bones/26/rotation = Quaternion(-0.09079757, -0.056609496, -0.023062501, 0.9939916)
+bones/27/rotation = Quaternion(-0.11694974, -0.018361015, -0.0028989005, 0.99296385)
+bones/28/rotation = Quaternion(0.0038770065, 0.19860761, -0.34576175, 0.9170544)
+bones/29/rotation = Quaternion(0.04172779, -0.12201462, 0.08518155, 0.9879855)
+bones/30/rotation = Quaternion(-0.08858773, -0.055602826, 0.12199237, 0.98700476)
+bones/31/position = Vector3(-0.10425829, 0.018339897, 0.022780193)
+bones/31/rotation = Quaternion(-0.46371666, 0.8229377, 0.082864836, 0.31760648)
+bones/32/rotation = Quaternion(-0.5566152, -0.23358291, -0.5493999, 0.5777355)
+bones/33/rotation = Quaternion(-0.21956456, -0.2382524, 0.14256139, 0.93525577)
+bones/34/rotation = Quaternion(0.0105415145, -0.02121429, -0.039322153, 0.9989458)
+bones/36/rotation = Quaternion(-0.052857183, 0.033640686, -0.06648865, 0.9958182)
+bones/37/rotation = Quaternion(-0.08878325, -0.011361813, -0.024741504, 0.9956789)
+bones/38/rotation = Quaternion(-0.029872281, -0.009780762, -0.0049620816, 0.99949354)
+bones/39/rotation = Quaternion(0.025722722, 0.01940881, -0.01691061, 0.9993376)
+bones/40/rotation = Quaternion(-0.10439322, -0.026901936, -0.06901162, 0.9917741)
+bones/41/rotation = Quaternion(-0.12041013, -0.006238887, 0.018847285, 0.9925257)
+bones/42/rotation = Quaternion(-0.019045565, -0.0091719655, 0.011120978, 0.9997148)
+bones/43/rotation = Quaternion(0.0091131665, 0.05034089, -0.1279573, 0.9904593)
+bones/44/rotation = Quaternion(-0.08193289, -0.16051693, 0.036554255, 0.9829472)
+bones/45/rotation = Quaternion(-0.11816423, -0.04022641, 0.041462943, 0.9913122)
+bones/46/rotation = Quaternion(-0.07517976, -0.030085105, 0.0074802465, 0.996688)
+bones/47/rotation = Quaternion(0.017032538, 0.07191996, -0.22635882, 0.9712359)
+bones/48/rotation = Quaternion(-0.12658869, -0.17958416, 0.16197222, 0.96202385)
+bones/49/rotation = Quaternion(-0.09079761, 0.05660949, 0.023062496, 0.9939916)
+bones/50/rotation = Quaternion(-0.11694982, 0.018361041, 0.002898847, 0.99296385)
+bones/52/rotation = Quaternion(0.041727707, 0.122014694, -0.08518153, 0.9879855)
+bones/53/rotation = Quaternion(-0.088587746, 0.055602796, -0.121992305, 0.9870048)
+bones/54/rotation = Quaternion(-0.6800035, 0.075826496, 0.7250193, -0.07869308)
+bones/55/rotation = Quaternion(0.11644746, 0.69745284, -0.11644744, 0.6974523)
+bones/56/rotation = Quaternion(0.67902535, 0.075622335, 0.7259031, 0.07918628)
+bones/57/rotation = Quaternion(0.11674456, -0.69740313, 0.11674454, 0.69740254)
+bones/58/position = Vector3(0.12059151, 0.022751734, -0.010193139)
+bones/58/rotation = Quaternion(0.7052136, 1.9758938e-05, 1.977905e-05, 0.7089949)
+bones/59/position = Vector3(0.16647428, 0.45316955, 0.6969547)
+bones/59/rotation = Quaternion(-0.0026737682, 3.3855315e-05, -9.0521596e-08, 0.9999964)
+bones/60/position = Vector3(-0.120591514, 0.022751734, -0.010193199)
+bones/60/rotation = Quaternion(0.7052136, -1.9896777e-05, -1.9635276e-05, 0.708995)
+bones/61/position = Vector3(-0.16634381, 0.483285, 0.6724522)
+bones/61/rotation = Quaternion(-0.0026737682, -3.4093737e-05, 9.115905e-08, 0.9999964)
+
+[node name="HandAttachment" type="BoneAttachment3D" parent="Adventurer/CharacterArmature/Skeleton3D" index="5" unique_id=1561194862]
+transform = Transform3D(0.0422915, 0.13728596, -0.9896278, 0.05695935, -0.98923385, -0.13479713, -0.99747974, -0.05066778, -0.049656153, -0.2314413, 0.8735011, 0.078580886)
+bone_name = "Middle2.R"
+bone_idx = 40
+
+[node name="Flashlight" type="SpotLight3D" parent="Adventurer/CharacterArmature/Skeleton3D/HandAttachment" unique_id=2018165373]
+transform = Transform3D(-0.17879885, -0.98386097, -0.0069678836, 0.00095853803, 0.0069078137, -0.9999757, 0.9838852, -0.17880118, -0.000292041, 0.0005421773, 0.07780894, 2.2724036e-05)
+visible = false
+shadow_enabled = true
+spot_range = 20.0
+spot_angle = 35.0
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=290602325]
+root_node = NodePath("../Adventurer")
+tree_root = SubResource("AnimationNodeStateMachine_4r5pv")
+anim_player = NodePath("../Adventurer/AnimationPlayer")
+parameters/Armed/blend_position = 0.0
+parameters/Unarmed/blend_position = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=275072536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3931621, 0)
+shape = SubResource("CapsuleShape3D_gv5m4")
+
+[node name="CameraPivot" type="SpringArm3D" parent="." unique_id=1151313313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("SphereShape3D_onrkg")
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=225739804]
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraPivot/Camera3D" unique_id=1405654876]
+target_position = Vector3(0, 0, -5)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1484934747]
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD" unique_id=192326318]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crosshair" type="ColorRect" parent="HUD/CenterContainer" unique_id=876117593]
+visible = false
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
+
+[node name="InteractTooltip" type="Label" parent="HUD" unique_id=168885873]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = 6.0
+offset_right = 70.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press E to interact"
+
+[node name="IDCardPanel" type="Panel" parent="HUD" unique_id=808101095]
+visible = false
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -572.0
+offset_top = -341.0
+offset_right = -58.0
+offset_bottom = -77.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qlg0r")
+script = ExtResource("2_onrkg")
+
+[node name="NameLabelText" type="Label" parent="HUD/IDCardPanel" unique_id=335280097]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 44.0
+offset_right = 343.0
+offset_bottom = 80.0
+theme = SubResource("Theme_qlg0r")
+theme_override_fonts/font = SubResource("FontVariation_tuyoq")
+text = "Name"
+label_settings = SubResource("LabelSettings_fjrip")
+
+[node name="NameLabel" type="Label" parent="HUD/IDCardPanel" unique_id=2057252873]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 83.0
+offset_right = 434.0
+offset_bottom = 114.0
+theme = SubResource("Theme_smehm")
+theme_override_fonts/font = SubResource("FontVariation_ur7pv")
+label_settings = SubResource("LabelSettings_y4r1p")
+
+[node name="AgeLabelText" type="Label" parent="HUD/IDCardPanel" unique_id=1956100625]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 133.729
+offset_right = 343.0
+offset_bottom = 169.72922
+theme = SubResource("Theme_d2wvv")
+theme_override_fonts/font = SubResource("FontVariation_3v2ag")
+text = "Age"
+label_settings = SubResource("LabelSettings_jej6c")
+
+[node name="AgeLabel" type="Label" parent="HUD/IDCardPanel" unique_id=1635547520]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 171.976
+offset_right = 343.0
+offset_bottom = 202.97621
+theme = SubResource("Theme_f1ej7")
+theme_override_fonts/font = SubResource("FontVariation_oprun")
+label_settings = SubResource("LabelSettings_a8ls1")
+
+[node name="TextureRect" type="TextureRect" parent="HUD/IDCardPanel" unique_id=2119459488]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = -84.0
+offset_right = 176.0
+offset_bottom = 84.0
+grow_vertical = 2
+texture = ExtResource("3_dqkch")
+expand_mode = 1
+
+[node name="InstructionLabel" type="Label" parent="HUD" unique_id=664527989]
+visible = false
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -450.141
+offset_top = -49.49994
+offset_right = -146.14099
+offset_bottom = -21.499878
+grow_horizontal = 0
+grow_vertical = 2
+theme = SubResource("Theme_tuyoq")
+theme_override_fonts/font = SubResource("FontVariation_fjrip")
+text = "Hold O to request data"
+label_settings = SubResource("LabelSettings_qlg0r")
+horizontal_alignment = 1
+
+[node name="DBProgress" type="ProgressBar" parent="HUD" unique_id=2080620346]
+visible = false
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -447.141
+offset_top = -21.0
+offset_right = -143.14099
+offset_bottom = -10.820068
+grow_horizontal = 0
+grow_vertical = 2
+step = 0.1
+show_percentage = false
+
+[node name="RecordLabel" type="Label" parent="HUD" unique_id=1208326053]
+visible = false
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -565.141
+offset_top = -49.5
+offset_right = -52.14099
+offset_bottom = 265.5
+grow_horizontal = 0
+grow_vertical = 2
+theme = SubResource("Theme_fjrip")
+theme_override_fonts/font = SubResource("FontVariation_smehm")
+label_settings = SubResource("LabelSettings_ur7pv")
+horizontal_alignment = 1
+
+[node name="WeaponWheel" type="Control" parent="HUD" unique_id=845682145]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_tuyoq")
+
+[node name="ColorRect" type="ColorRect" parent="HUD/WeaponWheel" unique_id=472122692]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="TopSlot" type="Panel" parent="HUD/WeaponWheel" unique_id=293442050]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -141.25
+offset_top = 300.0
+offset_right = 141.25
+offset_bottom = 381.99997
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="HUD/WeaponWheel/TopSlot" unique_id=744817030]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.5
+offset_top = -26.5
+offset_right = 126.5
+offset_bottom = 26.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ur7pv")
+theme_override_fonts/font = ExtResource("4_hqtel")
+text = "Handcuffs"
+label_settings = SubResource("LabelSettings_d2wvv")
+horizontal_alignment = 1
+
+[node name="BottomSlot" type="Panel" parent="HUD/WeaponWheel" unique_id=1435432686]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -141.25
+offset_top = -382.0
+offset_right = 141.25
+offset_bottom = -300.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="HUD/WeaponWheel/BottomSlot" unique_id=500259276]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.5
+offset_top = -26.5
+offset_right = 126.5
+offset_bottom = 26.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ur7pv")
+theme_override_fonts/font = ExtResource("4_hqtel")
+text = "Flashlight"
+label_settings = SubResource("LabelSettings_d2wvv")
+horizontal_alignment = 1
+
+[node name="RightSlot" type="Panel" parent="HUD/WeaponWheel" unique_id=3092984]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -612.5
+offset_top = -41.0
+offset_right = -330.0
+offset_bottom = 41.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="HUD/WeaponWheel/RightSlot" unique_id=1696292178]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.5
+offset_top = -26.5
+offset_right = 126.5
+offset_bottom = 26.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ur7pv")
+theme_override_fonts/font = ExtResource("4_hqtel")
+text = "Taser"
+label_settings = SubResource("LabelSettings_d2wvv")
+horizontal_alignment = 1
+
+[node name="LeftSlot" type="Panel" parent="HUD/WeaponWheel" unique_id=1589598696]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 350.0
+offset_top = -41.0
+offset_right = 632.5
+offset_bottom = 41.0
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="HUD/WeaponWheel/LeftSlot" unique_id=2069216335]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.5
+offset_top = -26.5
+offset_right = 126.5
+offset_bottom = 26.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ur7pv")
+theme_override_fonts/font = ExtResource("4_hqtel")
+text = "Baton"
+label_settings = SubResource("LabelSettings_d2wvv")
+horizontal_alignment = 1
+
+[node name="MenuCamera" type="Camera3D" parent="." unique_id=1183804593]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.985, -3.773)
+current = true
+
+[node name="Menus" type="CanvasLayer" parent="." unique_id=1111779976]
+
+[node name="MainMenu" type="Control" parent="Menus" unique_id=30103738]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="Menus/MainMenu" unique_id=1370658974]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -341.0
+offset_top = 113.285
+offset_right = 341.0
+offset_bottom = 314.285
+grow_horizontal = 2
+theme = SubResource("Theme_sweqy")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.48235294)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 27
+text = "Curfew"
+
+[node name="PlayButton" type="Button" parent="Menus/MainMenu" unique_id=1548332906]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 350.0
+offset_top = -122.5
+offset_right = 572.0
+offset_bottom = -59.5
+grow_vertical = 2
+theme = SubResource("Theme_2hs0m")
+theme_override_colors/font_hover_color = Color(0.9465522, 1, 0.37525305, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_hqtel")
+text = "PLAY
+"
+flat = true
+
+[node name="QuitButton" type="Button" parent="Menus/MainMenu" unique_id=1394356681]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 350.0
+offset_top = 17.5
+offset_right = 578.0
+offset_bottom = 87.5
+grow_vertical = 2
+theme = SubResource("Theme_1jxqw")
+theme_override_colors/font_hover_color = Color(1, 0.21213144, 0.15922737, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_sweqy")
+text = "QUIT"
+flat = true
+
+[node name="PauseMenu" type="Control" parent="Menus" unique_id=1162215200]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="Menus/PauseMenu" unique_id=1233780120]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -41.5
+offset_top = 113.285
+offset_right = 41.5
+offset_bottom = 147.28506
+grow_horizontal = 2
+theme = SubResource("Theme_sweqy")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.48235294)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 27
+text = "Curfew"
+
+[node name="ResumeButton" type="Button" parent="Menus/PauseMenu" unique_id=33197270]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 350.0
+offset_top = -122.5
+offset_right = 572.0
+offset_bottom = -59.5
+grow_vertical = 2
+theme = SubResource("Theme_2hs0m")
+theme_override_colors/font_hover_color = Color(0.9465522, 1, 0.37525305, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_hqtel")
+text = "RESUME
+"
+flat = true
+
+[node name="QuitButton" type="Button" parent="Menus/PauseMenu" unique_id=1643702085]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 350.0
+offset_top = 17.5
+offset_right = 578.0
+offset_bottom = 87.5
+grow_vertical = 2
+theme = SubResource("Theme_1jxqw")
+theme_override_colors/font_hover_color = Color(1, 0.21213144, 0.15922737, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_sweqy")
+text = "QUIT"
+flat = true
+
+[editable path="Adventurer"]

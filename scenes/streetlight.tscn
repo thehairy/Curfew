@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d3xbl3v25invr"]
+
+[ext_resource type="Script" uid="uid://jmaphpw60coy" path="res://scripts/streetlight.gd" id="1_bipg0"]
+[ext_resource type="PackedScene" uid="uid://1p8y5yf3krbw" path="res://buildings/kaykit/streetlight.gltf" id="2_6ttk6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bipg0"]
+albedo_color = Color(1.353256, 1.1124614, 0.53664815, 1)
+
+[node name="Streetlight" type="Node3D" unique_id=1452876537]
+script = ExtResource("1_bipg0")
+
+[node name="streetlight2" parent="." unique_id=539276889 instance=ExtResource("2_6ttk6")]
+
+[node name="streetlight" parent="streetlight2" index="0" unique_id=509490947]
+surface_material_override/1 = SubResource("StandardMaterial3D_bipg0")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1416521242]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.6193802, 7.1095076, 0)
+light_color = Color(1, 0.8, 0.46666667, 1)
+light_energy = 16.0
+shadow_enabled = true
+spot_range = 30.571
+spot_angle = 70.27
+spot_angle_attenuation = 1.4812322
+
+[editable path="streetlight2"]
